@@ -55,6 +55,3 @@ htmlcov/
 *.synctex.gz
 *.toc
 temp/
-
-# Local automation/runtime state
-.omx/
