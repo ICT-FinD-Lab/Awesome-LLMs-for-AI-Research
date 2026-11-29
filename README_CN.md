@@ -84,7 +84,7 @@
 ```bibtex
 @article{ao2026ai4air,
   title   = {AI4AIR: A Comprehensive Survey on Large Language Models for AI Research},
-  author  = {Ao, Xiang and Lian, Junhong and Li, Hanyang and Wang, Siyi and Qiao, Yiran and Qiao, Yi and Xu, Jiaqi and He, Qing and Cheng, Xueqi},
+  author  = {Ao, Xiang and Lian, Junhong and Li, Hanyang and Wang, Siyi and Qiao, Yiran and Xu, Jiaqi and Qiao, Yi and He, Qing and Cheng, Xueqi},
   year    = {2026},
   note    = {Preprint, under review}
 }
