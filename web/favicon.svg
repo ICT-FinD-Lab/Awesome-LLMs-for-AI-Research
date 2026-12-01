@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#0c6f63"/>
-  <text x="32" y="29" fill="#ffffff" font-family="Arial, sans-serif" font-size="13" font-weight="800" text-anchor="middle">AI</text>
-  <text x="32" y="45" fill="#ffffff" font-family="Arial, sans-serif" font-size="13" font-weight="800" text-anchor="middle">AIR</text>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#ffffff" stroke="#dadce0" stroke-width="3"/>
+  <text x="32" y="29" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" text-anchor="middle" letter-spacing="0.4"><tspan fill="#1a73e8">AI</tspan><tspan fill="#ea4335">4</tspan></text>
+  <text x="32" y="47" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" text-anchor="middle" letter-spacing="0.4"><tspan fill="#1a73e8">AI</tspan><tspan fill="#f9ab00">R</tspan></text>
+  <rect x="14" y="53" width="12" height="3" rx="1.5" fill="#4285f4"/>
+  <rect x="26" y="53" width="12" height="3" rx="1.5" fill="#ea4335"/>
+  <rect x="38" y="53" width="12" height="3" rx="1.5" fill="#fbbc04"/>
 </svg>

@@ -5,11 +5,14 @@
 <p align="center">
   <a href="README_CN.md">中文</a> •
   <a href="https://ict-find-lab.github.io/Awesome-LLMs-for-AI-Research/">Website</a> •
-  <a href="PDF/AI4AIR_Survey_v261129.pdf">Paper</a> •
+  <a href="https://www.preprints.org/manuscript/202612.0018">Preprint</a> •
+  <a href="https://doi.org/10.20944/preprints202612.0018.v1">DOI</a> •
   <a href="https://github.com/ICT-FinD-Lab/Awesome-LLMs-for-AI-Research">GitHub</a>
 </p>
 
 <p align="center">
+  <a href="https://www.preprints.org/manuscript/202612.0018"><img src="https://img.shields.io/badge/Preprints.org-202612.0018-1a73e8" alt="Preprints.org"></a>
+  <a href="https://doi.org/10.20944/preprints202612.0018.v1"><img src="https://img.shields.io/badge/DOI-10.20944%2Fpreprints202612.0018.v1-blue" alt="DOI"></a>
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome Badge"></a>
   <img src="https://visitor-badge.laobi.icu/badge?page_id=ICT-FinD-Lab.Awesome-LLMs-for-AI-Research" alt="Visitors">
 </p>
@@ -24,6 +27,7 @@ A curated companion repository for **AI4AIR: A Comprehensive Survey on Large Lan
 
 ## 🔥 Update Records
 
+- **[2026/12/01]** The AI4AIR survey preprint is now available on [Preprints.org](https://www.preprints.org/manuscript/202612.0018) (DOI: [10.20944/preprints202612.0018.v1](https://doi.org/10.20944/preprints202612.0018.v1)).
 - **[2026/06/01]** Initial framework released with the AI4AIR survey PDF, bilingual README, and project page.
 - **Coming soon:** Curated paper entries, topic tags, and resource metadata.
 
@@ -55,7 +59,8 @@ Language-mediated automation is beginning to complement the human-centered trial
 
 ## 🔗 Resources
 
-- **Survey PDF:** [AI4AIR: A Comprehensive Survey on Large Language Models for AI Research](PDF/AI4AIR_Survey_v261129.pdf)
+- **Survey Preprint:** [AI4AIR: A Comprehensive Survey on Large Language Models for AI Research](https://www.preprints.org/manuscript/202612.0018)
+- **DOI:** [10.20944/preprints202612.0018.v1](https://doi.org/10.20944/preprints202612.0018.v1)
 - **Project Page:** [Awesome LLMs for AI Research](https://ict-find-lab.github.io/Awesome-LLMs-for-AI-Research/)
 
 ## 🤝 How to Contribute
@@ -71,14 +76,16 @@ Issues and pull requests are also welcome for missing references, metadata corre
 
 ## 📝 Citation
 
-If this survey or repository is useful for your research, please cite the survey. The formal citation will be updated after the archival version is available.
+If this survey or repository is useful for your research, please cite our preprint:
 
 ```bibtex
 @article{ao2026ai4air,
   title   = {AI4AIR: A Comprehensive Survey on Large Language Models for AI Research},
   author  = {Ao, Xiang and Lian, Junhong and Li, Hanyang and Wang, Siyi and Qiao, Yiran and Xu, Jiaqi and Qiao, Yi and He, Qing and Cheng, Xueqi},
+  journal = {Preprints},
   year    = {2026},
-  note    = {Preprint, under review}
+  doi     = {10.20944/preprints202612.0018.v1},
+  url     = {https://www.preprints.org/manuscript/202612.0018}
 }
 ```
 

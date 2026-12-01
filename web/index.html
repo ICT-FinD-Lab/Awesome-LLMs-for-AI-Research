@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light" data-theme-mode="system">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,120 +7,287 @@
       name="description"
       content="AI4AIR survey project page: Large language models for AI research workflows."
     >
-    <meta name="theme-color" content="#0b5f57">
+    <meta name="theme-color" content="#ffffff">
     <title>AI4AIR | LLMs for AI Research</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("ai4air-theme");
+          const mode = saved === "light" || saved === "dark" || saved === "system" ? saved : "system";
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const resolved = mode === "system" ? (prefersDark ? "dark" : "light") : mode;
+          document.documentElement.setAttribute("data-theme-mode", mode);
+          document.documentElement.setAttribute("data-theme", resolved);
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", resolved === "dark" ? "#131314" : "#ffffff");
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    >
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <div class="accent-ribbon" aria-hidden="true">
+      <span class="ribbon-blue"></span>
+      <span class="ribbon-red"></span>
+      <span class="ribbon-yellow"></span>
+    </div>
+
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="AI4AIR home">
-        <span class="brand-mark" aria-hidden="true">AI4AIR</span>
-        <span>Awesome LLMs for AI Research 🤗</span>
-      </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#abstract">Abstract</a>
-        <a href="#contributions">Highlights</a>
-        <a href="#taxonomy">Taxonomy</a>
-        <a href="#resources">Resources</a>
-        <a href="#citation">Citation</a>
-      </nav>
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="AI4AIR home">
+          <span class="brand-mark" aria-hidden="true"><span class="c-blue">AI</span><span class="c-red">4</span><span class="c-blue">AI</span><span class="c-yellow">R</span></span>
+          <span class="brand-title">Awesome LLMs for AI Research 🤗</span>
+        </a>
+        <div class="header-controls">
+          <nav class="site-nav" aria-label="Primary navigation">
+            <a href="#abstract">Abstract</a>
+            <a href="#contributions">Highlights</a>
+            <a href="#taxonomy">Taxonomy</a>
+            <a href="#resources">Resources</a>
+            <a href="#citation">Citation</a>
+          </nav>
+          <div class="theme-switcher" role="group" aria-label="Theme mode">
+            <button
+              class="theme-btn"
+              type="button"
+              data-theme-option="light"
+              aria-label="Light mode"
+              title="Light mode"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.7"/>
+                <path
+                  d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <button
+              class="theme-btn"
+              type="button"
+              data-theme-option="system"
+              aria-label="Follow system theme"
+              title="Follow system"
+              aria-pressed="true"
+            >
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="2.75" y="3.5" width="14.5" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M7 16.5h6M10 13.5v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <button
+              class="theme-btn"
+              type="button"
+              data-theme-option="dark"
+              aria-label="Dark mode"
+              title="Dark mode"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M15.6 12.6A6.5 6.5 0 0 1 7.4 4.4a6.5 6.5 0 1 0 8.2 8.2Z"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
     </header>
 
     <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow">Survey preprint · 2026</p>
-          <h1 id="hero-title">
-            AI4AIR: A Comprehensive Survey on Large Language Models for AI Research
-          </h1>
-          <p class="hero-lead">
-            A comprehensive survey of how LLMs support data engineering, model design and
-            optimization, model evaluation, and closed-loop automation across AI research.
-          </p>
-          <div class="author-block">
-            <p class="authors">
-              <a href="https://aoxaustin.github.io">Xiang Ao</a><sup>1,2,*</sup>,
-              <a href="https://t-atlas.github.io">Junhong Lian</a><sup>1,2</sup>,
-              Hanyang Li<sup>3</sup>, Siyi Wang<sup>1,2</sup>, Yiran Qiao<sup>1,2</sup>,
-              Jiaqi Xu<sup>1,2</sup>, Yi Qiao<sup>1,2</sup>,
-              <a href="https://scholar.google.com/citations?user=tkbgSDYAAAAJ">Qing He</a><sup>1,2</sup>,
-              and
-              <a href="https://scholar.google.com/citations?user=hY8aLqAAAAAJ">Xueqi Cheng</a><sup>1,2,*</sup>
-            </p>
-            <p class="affiliations">
-              <sup>1</sup>State Key Laboratory of AI Safety, Institute of Computing Technology,
-              Chinese Academy of Sciences · <sup>2</sup>University of Chinese Academy of
-              Sciences · <sup>3</sup>National University of Singapore · <sup>*</sup>Corresponding
-              authors
-            </p>
-          </div>
-          <div class="hero-toolbar">
-            <div class="hero-badges" aria-label="Project badges">
-              <a class="badge-chip" href="https://awesome.re" aria-label="Awesome list badge">
-                <img src="https://awesome.re/badge.svg" alt="Awesome Badge">
-              </a>
-              <span class="badge-chip">
-                <img
-                  src="https://visitor-badge.laobi.icu/badge?page_id=ICT-FinD-Lab.Awesome-LLMs-for-AI-Research"
-                  alt="Visitors badge"
-                >
+      <section class="hero-wrap" aria-labelledby="hero-title">
+        <div class="hero">
+          <div class="hero-copy hero-enter">
+            <p class="eyebrow-pill">
+              <span class="tri-dots" aria-hidden="true">
+                <i class="dot-blue"></i>
+                <i class="dot-red"></i>
+                <i class="dot-yellow"></i>
               </span>
+              <span>Survey · Preprint · 2026</span>
+            </p>
+            <h1 id="hero-title">
+              <span class="ai4air-wordmark"><span class="c-blue">AI</span><span class="c-red">4</span><span class="c-blue">AI</span><span class="c-yellow">R</span></span>:
+              A Comprehensive Survey on Large Language Models for AI Research
+            </h1>
+            <p class="hero-lead">
+              A comprehensive survey of how LLMs support data engineering, model design and
+              optimization, model evaluation, and closed-loop automation across AI research.
+            </p>
+            <div class="author-block">
+              <p class="authors">
+                <a href="https://scholar.google.com/citations?user=W8wrWfMAAAAJ">Xiang Ao</a><sup>1,2,*</sup>,
+                <a href="https://scholar.google.com/citations?user=nvRqvMMAAAAJ">Junhong Lian</a><sup>1,2</sup>,
+                Hanyang Li<sup>3</sup>, Siyi Wang<sup>1,2</sup>,
+                <a href="https://scholar.google.com/citations?user=3hiChOEAAAAJ">Yiran Qiao</a><sup>1,2</sup>,
+                Jiaqi Xu<sup>1,2</sup>, Yi Qiao<sup>1,2</sup>,
+                <a href="https://scholar.google.com/citations?user=tkbgSDYAAAAJ">Qing He</a><sup>1,2</sup>,
+                and
+                <a href="https://scholar.google.com/citations?user=hY8aLqAAAAAJ">Xueqi Cheng</a><sup>1,2,*</sup>
+              </p>
+              <ul class="affiliations">
+                <li>
+                  <sup>1</sup>
+                  <span>State Key Laboratory of AI Safety, Institute of Computing Technology, Chinese Academy of Sciences</span>
+                </li>
+                <li>
+                  <sup>2</sup>
+                  <span>University of Chinese Academy of Sciences</span>
+                </li>
+                <li>
+                  <sup>3</sup>
+                  <span>National University of Singapore</span>
+                </li>
+                <li>
+                  <sup>*</sup>
+                  <span>Corresponding authors</span>
+                </li>
+              </ul>
             </div>
-            <a class="button primary" href="https://github.com/ICT-FinD-Lab/Awesome-LLMs-for-AI-Research/blob/master/PDF/AI4AIR_Survey_v261129.pdf">
-              Download PDF
-            </a>
-            <a class="button secondary" href="https://github.com/ICT-FinD-Lab/Awesome-LLMs-for-AI-Research">
-              GitHub Repository
-            </a>
+            <div class="hero-toolbar">
+              <div class="hero-badges" aria-label="Project badges">
+                <a
+                  class="badge-chip"
+                  href="https://www.preprints.org/manuscript/202612.0018"
+                  aria-label="Preprints.org badge"
+                >
+                  <img
+                    src="https://img.shields.io/badge/Preprints.org-202612.0018-1a73e8"
+                    alt="Preprints.org badge"
+                  >
+                </a>
+                <a
+                  class="badge-chip"
+                  href="https://doi.org/10.20944/preprints202612.0018.v1"
+                  aria-label="DOI badge"
+                >
+                  <img
+                    src="https://img.shields.io/badge/DOI-10.20944%2Fpreprints202612.0018.v1-ea4335"
+                    alt="DOI badge"
+                  >
+                </a>
+                <a class="badge-chip" href="https://awesome.re" aria-label="Awesome list badge">
+                  <img src="https://awesome.re/badge.svg" alt="Awesome Badge">
+                </a>
+                <span class="badge-chip">
+                  <img
+                    src="https://visitor-badge.laobi.icu/badge?page_id=ICT-FinD-Lab.Awesome-LLMs-for-AI-Research"
+                    alt="Visitors badge"
+                  >
+                </span>
+              </div>
+              <div class="hero-actions">
+                <a class="button primary" href="https://www.preprints.org/manuscript/202612.0018">
+                  <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M10 3.5v9m0 0-3.25-3.25M10 12.5l3.25-3.25M4 15.5h12"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span>Download PDF</span>
+                </a>
+                <a
+                  class="button secondary"
+                  href="https://github.com/ICT-FinD-Lab/Awesome-LLMs-for-AI-Research"
+                >
+                  <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M10 2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 10 2Z"
+                    />
+                  </svg>
+                  <span>GitHub Repository</span>
+                </a>
+                <a class="button tertiary" href="https://doi.org/10.20944/preprints202612.0018.v1">
+                  <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M8.5 11.5 11.5 8.5M7.25 14.25l-1.5 1.5a2.83 2.83 0 0 1-4-4l1.5-1.5m9.5-4.5 1.5-1.5a2.83 2.83 0 0 1 4 4l-1.5 1.5"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span>DOI</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <figure class="hero-visual hero-enter hero-enter-delay">
+            <div class="figure-media">
+              <img src="assets/intro-web.jpg" alt="AI4AIR survey taxonomy overview">
+            </div>
+            <figcaption>
+              <strong>Fig. 1.</strong> Illustration of the multi-faceted roles of LLMs across the
+              iterative ML-centered AI research lifecycle.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section abstract reveal" id="abstract" aria-labelledby="abstract-title">
+        <div class="section-header">
+          <h2 class="section-eyebrow" id="abstract-title">
+            <span class="section-dot dot-blue" aria-hidden="true"></span>
+            <span>Abstract</span>
+          </h2>
+        </div>
+        <div class="abstract-card">
+          <div class="prose">
+            <p>
+              Language-mediated automation is beginning to complement the human-centered
+              trial-and-error process in AI research. Among current AI tools, large language
+              models (LLMs) have become a central interface for generation, knowledge synthesis,
+              and reasoning in research workflows. While LLMs are now widely used to support
+              general scientific workflows such as literature review and scientific writing, their
+              specific roles and deeper contributions to the core lifecycle of AI research itself
+              remain insufficiently explored in a systematic manner. To bridge this gap, this
+              survey introduces AI4AIR (short for <strong>AI</strong> for <strong>AI</strong>
+              <strong>R</strong>esearch), which comprehensively reviews LLMs as pivotal components
+              within machine learning research pipelines. We construct a structured
+              two-dimensional taxonomy. One axis spans major research domains including natural
+              language processing, computer vision, data mining, and general machine learning. The
+              other follows the research pipeline stages, encompassing data engineering, model
+              design and optimization, model evaluation, and the cross-stage closed-loop
+              automation that connects them. Within this framework, we identify five recurring
+              roles of LLMs, namely annotator, synthesizer, optimizer, evaluator, and
+              orchestrator, through which LLMs contribute to AI research workflows. We further
+              discuss bottlenecks such as contamination, hallucination, and reliability under
+              feedback-driven use, and outline future directions for improving both the efficiency
+              and the reliability of AI research and discovery.
+            </p>
           </div>
         </div>
-        <figure class="hero-visual">
-          <img src="assets/intro-web.jpg" alt="AI4AIR survey taxonomy overview">
-          <figcaption>
-            Fig. 1. Illustration of the multi-faceted roles of LLMs across the iterative
-            ML-centered AI research lifecycle.
-          </figcaption>
-        </figure>
       </section>
 
-      <section class="section abstract" id="abstract" aria-labelledby="abstract-title">
+      <section class="section reveal" id="contributions" aria-labelledby="contributions-title">
         <div class="section-header">
-          <h2 class="eyebrow section-title" id="abstract-title">Abstract</h2>
-        </div>
-        <div class="prose">
-          <p>
-            Language-mediated automation is beginning to complement the human-centered
-            trial-and-error process in AI research. Among current AI tools, large language
-            models (LLMs) have become a central interface for generation, knowledge synthesis,
-            and reasoning in research workflows. While LLMs are now widely used to support
-            general scientific workflows such as literature review and scientific writing, their
-            specific roles and deeper contributions to the core lifecycle of AI research itself
-            remain insufficiently explored in a systematic manner. To bridge this gap, this
-            survey introduces AI4AIR (short for <strong>AI</strong> for <strong>AI</strong>
-            <strong>R</strong>esearch), which comprehensively reviews LLMs as pivotal components
-            within machine learning research pipelines. We construct a structured
-            two-dimensional taxonomy. One axis spans major research domains including natural
-            language processing, computer vision, data mining, and general machine learning. The
-            other follows the research pipeline stages, encompassing data engineering, model
-            design and optimization, model evaluation, and the cross-stage closed-loop
-            automation that connects them. Within this framework, we identify five recurring
-            roles of LLMs, namely annotator, synthesizer, optimizer, evaluator, and
-            orchestrator, through which LLMs contribute to AI research workflows. We further
-            discuss bottlenecks such as contamination, hallucination, and reliability under
-            feedback-driven use, and outline future directions for improving both the efficiency
-            and the reliability of AI research and discovery.
-          </p>
-        </div>
-      </section>
-
-      <section class="section" id="contributions" aria-labelledby="contributions-title">
-        <div class="section-header">
-          <h2 class="eyebrow section-title" id="contributions-title">Highlights</h2>
+          <h2 class="section-eyebrow" id="contributions-title">
+            <span class="section-dot dot-red" aria-hidden="true"></span>
+            <span>Highlights</span>
+          </h2>
         </div>
         <div class="feature-grid">
-          <article>
-            <span>01</span>
+          <article class="feature-card card-blue">
+            <span class="card-index">01</span>
             <h3>Systematic Survey of AI4AIR</h3>
             <p>
               To the best of our knowledge, this is the first systematic survey that summarizes
@@ -128,16 +295,16 @@
               on their roles across the AI research lifecycle.
             </p>
           </article>
-          <article>
-            <span>02</span>
+          <article class="feature-card card-red">
+            <span class="card-index">02</span>
             <h3>Role-Based Two-Dimensional Taxonomy</h3>
             <p>
               We construct a taxonomy based on LLMs' roles in machine learning model design and
               development, systematically categorizing existing related works.
             </p>
           </article>
-          <article>
-            <span>03</span>
+          <article class="feature-card card-yellow">
+            <span class="card-index">03</span>
             <h3>Future Directions</h3>
             <p>
               Based on our review, we identify the bottlenecks of current research and discuss
@@ -148,25 +315,43 @@
         </div>
       </section>
 
-      <section class="section taxonomy-section" id="taxonomy" aria-labelledby="taxonomy-title">
+      <section
+        class="section taxonomy-section reveal"
+        id="taxonomy"
+        aria-labelledby="taxonomy-title"
+      >
         <div class="section-header">
-          <h2 class="eyebrow section-title" id="taxonomy-title">Taxonomy of AI4AIR</h2>
+          <h2 class="section-eyebrow" id="taxonomy-title">
+            <span class="section-dot dot-yellow" aria-hidden="true"></span>
+            <span>Taxonomy of AI4AIR</span>
+          </h2>
         </div>
         <figure class="paper-figure">
-          <img src="assets/AI4AIR_taxonomy.png" alt="Two-dimensional taxonomy of AI4AIR">
+          <div class="figure-media">
+            <img src="assets/AI4AIR_taxonomy.png" alt="Two-dimensional taxonomy of AI4AIR">
+          </div>
           <figcaption>
-            Fig. 2. A two-dimensional taxonomy of AI4AIR. The domain-oriented view summarizes
-            representative AI sub-domains and tasks, while the pipeline-oriented view maps
-            recurring LLM roles to ML-centered pipeline stages.
+            <strong>Fig. 2.</strong> A two-dimensional taxonomy of AI4AIR. The domain-oriented
+            view summarizes representative AI sub-domains and tasks, while the pipeline-oriented
+            view maps recurring LLM roles to ML-centered pipeline stages.
           </figcaption>
         </figure>
       </section>
 
-      <section class="section resource-section" id="resources" aria-labelledby="resources-title">
+      <section
+        class="section resource-section reveal"
+        id="resources"
+        aria-labelledby="resources-title"
+      >
         <div class="section-header">
-          <h2 class="eyebrow section-title" id="resources-title">Resources</h2>
+          <h2 class="section-eyebrow" id="resources-title">
+            <span class="section-dot dot-blue" aria-hidden="true"></span>
+            <span>Resources</span>
+          </h2>
         </div>
         <p class="resource-note">
+          Read the survey on
+          <a href="https://www.preprints.org/manuscript/202612.0018">Preprints.org</a>.
           Curated paper entries, topic tags, and resource metadata are coming soon.
         </p>
         <div class="pdf-preview">
@@ -180,30 +365,157 @@
         </div>
       </section>
 
-      <section class="section citation-section" id="citation" aria-labelledby="citation-title">
+      <section
+        class="section citation-section reveal"
+        id="citation"
+        aria-labelledby="citation-title"
+      >
         <div class="section-header">
-          <h2 class="eyebrow section-title" id="citation-title">Citation</h2>
+          <h2 class="section-eyebrow" id="citation-title">
+            <span class="section-dot dot-red" aria-hidden="true"></span>
+            <span>Citation</span>
+          </h2>
         </div>
         <p class="citation-note">
-          If this survey or repository is useful for your research, please cite the survey.
-          The formal citation will be updated after the archival version is available.
+          If this survey or repository is useful for your research, please cite our preprint.
         </p>
-        <pre><code>@article{ao2026ai4air,
+        <div class="code-card">
+          <div class="code-card-header">
+            <div class="code-card-label">
+              <span class="tri-dots" aria-hidden="true">
+                <i class="dot-blue"></i>
+                <i class="dot-red"></i>
+                <i class="dot-yellow"></i>
+              </span>
+              <span>BibTeX</span>
+            </div>
+            <button class="copy-button" type="button" id="copy-bibtex">
+              <span class="copy-label">Copy BibTeX</span>
+            </button>
+          </div>
+          <pre><code id="bibtex-code">@article{ao2026ai4air,
   title   = {AI4AIR: A Comprehensive Survey on Large Language Models for AI Research},
   author  = {Ao, Xiang and Lian, Junhong and Li, Hanyang and Wang, Siyi and Qiao, Yiran and Xu, Jiaqi and Qiao, Yi and He, Qing and Cheng, Xueqi},
+  journal = {Preprints},
   year    = {2026},
-  note    = {Preprint, under review}
+  doi     = {10.20944/preprints202612.0018.v1},
+  url     = {https://www.preprints.org/manuscript/202612.0018}
 }</code></pre>
+        </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>⭐ If this project helps you, please give us a Star!</p>
+      <div class="footer-dots" aria-hidden="true">
+        <span class="dot-blue"></span>
+        <span class="dot-red"></span>
+        <span class="dot-yellow"></span>
+      </div>
+      <p class="footer-star">⭐ If this project helps you, please give us a Star!</p>
       <p>
         Questions and suggestions:
         <a href="https://github.com/ICT-FinD-Lab/Awesome-LLMs-for-AI-Research/issues">GitHub Issues</a>
       </p>
-      <p>Made with ❤️ by FinD Lab @ ICT, CAS</p>
+      <p class="footer-credit">Made with ❤️ by FinD Lab @ ICT, CAS</p>
     </footer>
+
+    <script>
+      (() => {
+        const storageKey = "ai4air-theme";
+        const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+        const themeBtns = document.querySelectorAll(".theme-btn");
+        const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+        const applyTheme = (mode, persist = false) => {
+          const validMode = mode === "light" || mode === "dark" || mode === "system" ? mode : "system";
+          const resolved = validMode === "system" ? (mediaQuery.matches ? "dark" : "light") : validMode;
+          document.documentElement.setAttribute("data-theme-mode", validMode);
+          document.documentElement.setAttribute("data-theme", resolved);
+          if (themeColorMeta) {
+            themeColorMeta.setAttribute("content", resolved === "dark" ? "#131314" : "#ffffff");
+          }
+          themeBtns.forEach((btn) => {
+            const active = btn.getAttribute("data-theme-option") === validMode;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", String(active));
+          });
+          if (persist) {
+            try {
+              localStorage.setItem(storageKey, validMode);
+            } catch (_) {}
+          }
+        };
+
+        const initialMode = document.documentElement.getAttribute("data-theme-mode") || "system";
+        applyTheme(initialMode, false);
+
+        themeBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            applyTheme(btn.getAttribute("data-theme-option") || "system", true);
+          });
+        });
+
+        const onSystemThemeChange = () => {
+          if (document.documentElement.getAttribute("data-theme-mode") === "system") {
+            applyTheme("system", false);
+          }
+        };
+        if (mediaQuery.addEventListener) {
+          mediaQuery.addEventListener("change", onSystemThemeChange);
+        } else if (mediaQuery.addListener) {
+          mediaQuery.addListener(onSystemThemeChange);
+        }
+
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const reveals = document.querySelectorAll(".reveal");
+        if (!reducedMotion && "IntersectionObserver" in window) {
+          document.documentElement.classList.add("js-reveal");
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+          );
+          reveals.forEach((el) => observer.observe(el));
+        }
+
+        const copyBtn = document.getElementById("copy-bibtex");
+        const bibtexEl = document.getElementById("bibtex-code");
+        if (copyBtn && bibtexEl) {
+          const label = copyBtn.querySelector(".copy-label");
+          let resetTimer = null;
+          copyBtn.addEventListener("click", async () => {
+            const text = bibtexEl.textContent || "";
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(text);
+              } else {
+                const ta = document.createElement("textarea");
+                ta.value = text;
+                ta.setAttribute("readonly", "");
+                ta.style.position = "absolute";
+                ta.style.left = "-9999px";
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                document.body.removeChild(ta);
+              }
+              copyBtn.classList.add("is-copied");
+              if (label) label.textContent = "Copied!";
+              clearTimeout(resetTimer);
+              resetTimer = setTimeout(() => {
+                copyBtn.classList.remove("is-copied");
+                if (label) label.textContent = "Copy BibTeX";
+              }, 1800);
+            } catch (_) {}
+          });
+        }
+      })();
+    </script>
   </body>
 </html>

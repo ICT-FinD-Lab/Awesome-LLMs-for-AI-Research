@@ -5,12 +5,15 @@
 <p align="center">
   <a href="README.md">English</a> •
   <a href="https://ict-find-lab.github.io/Awesome-LLMs-for-AI-Research/">项目主页</a> •
-  <a href="PDF/AI4AIR_Survey_v261129.pdf">论文PDF</a> •
+  <a href="https://www.preprints.org/manuscript/202612.0018">预印本论文</a> •
+  <a href="https://doi.org/10.20944/preprints202612.0018.v1">DOI</a> •
   <a href="https://t-atlas.github.io/zh/posts/2026/06/ai4air-survey/">Blog</a> •
   <a href="https://github.com/ICT-FinD-Lab/Awesome-LLMs-for-AI-Research">GitHub</a>
 </p>
 
 <p align="center">
+  <a href="https://www.preprints.org/manuscript/202612.0018"><img src="https://img.shields.io/badge/Preprints.org-202612.0018-1a73e8" alt="Preprints.org"></a>
+  <a href="https://doi.org/10.20944/preprints202612.0018.v1"><img src="https://img.shields.io/badge/DOI-10.20944%2Fpreprints202612.0018.v1-blue" alt="DOI"></a>
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome Badge"></a>
   <img src="https://visitor-badge.laobi.icu/badge?page_id=ICT-FinD-Lab.Awesome-LLMs-for-AI-Research" alt="访问量">
 </p>
@@ -27,6 +30,7 @@
 
 ## 🔥 更新记录
 
+- **[2026/12/01]** AI4AIR 综述预印本已发布至 [Preprints.org](https://www.preprints.org/manuscript/202612.0018)（DOI：[10.20944/preprints202612.0018.v1](https://doi.org/10.20944/preprints202612.0018.v1)）。
 - **[2026/06/01]** 发布 AI4AIR 项目，包括我们的AI4AIR 综述论文 PDF和项目主页。
 - **即将更新：** 精选论文条目、主题标签与资源元信息。
 
@@ -63,7 +67,8 @@
 
 ## 🔗 资源
 
-- **综述论文 PDF：** [AI4AIR: A Comprehensive Survey on Large Language Models for AI Research](PDF/AI4AIR_Survey_v261129.pdf)
+- **综述预印本：** [AI4AIR: A Comprehensive Survey on Large Language Models for AI Research](https://www.preprints.org/manuscript/202612.0018)
+- **DOI：** [10.20944/preprints202612.0018.v1](https://doi.org/10.20944/preprints202612.0018.v1)
 - **项目主页：** [Awesome LLMs for AI Research](https://ict-find-lab.github.io/Awesome-LLMs-for-AI-Research/)
 
 ## 🤝 如何贡献
@@ -79,14 +84,16 @@
 
 ## 📝 引用
 
-如果本综述或资源库对您的研究有所帮助，欢迎引用我们的论文。正式引用格式将在归档版本发布后进一步更新。
+如果本综述或资源库对您的研究有所帮助，欢迎引用我们的预印本论文：
 
 ```bibtex
 @article{ao2026ai4air,
   title   = {AI4AIR: A Comprehensive Survey on Large Language Models for AI Research},
   author  = {Ao, Xiang and Lian, Junhong and Li, Hanyang and Wang, Siyi and Qiao, Yiran and Xu, Jiaqi and Qiao, Yi and He, Qing and Cheng, Xueqi},
+  journal = {Preprints},
   year    = {2026},
-  note    = {Preprint, under review}
+  doi     = {10.20944/preprints202612.0018.v1},
+  url     = {https://www.preprints.org/manuscript/202612.0018}
 }
 ```
 
